@@ -9,7 +9,7 @@
 
 Give `scrape_search` a location in Brazil. Use `scrape_properties` to read individual listings from their URLs.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-imovelweb) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imovelweb-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-imovelweb) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imovelweb-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,57 @@ poetry run python run.py scrape_search '{"location": "LOCATION", "max_pages": 1}
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_search`
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "total_properties": {"type": "integer"},
+    "total_pages": {"type": "integer"},
+    "search_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string"},
+          "title": {"type": ["string", "null"]},
+          "price": {"type": ["string", "null"]},
+          "area": {"type": ["string", "null"]},
+          "bedrooms": {"type": ["string", "null"]},
+          "bathrooms": {"type": ["string", "null"]},
+          "thumbnail": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_properties</code> · url, title, price, images</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "url": {"type": "string"},
+      "title": {"type": ["string", "null"]},
+      "price": {"type": ["number", "null"]},
+      "images": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
